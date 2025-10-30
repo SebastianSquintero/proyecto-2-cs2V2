@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Proyecto Música - Inicio</title>
+</head>
+<body>
+    <h1>Taller 2: Sistema Musical</h1>
+    <p>Proyecto de spring bot sobre los 5 puntos del taller pero con mis propios ejemplos :D</p>
+
+    <div>
+        <div>
+            <h3>Gestion de Artistas</h3>
+            <p>Administra artistas, sus reproducciones y generos musicales.</p>
+            <a th:href="@{/artistas}">Ver Artistas</a>
+        </div>
+
+        <div>
+            <h3>Gestión de Productores</h3>
+            <p>Administra productores y el numero de artistas asociados.</p>
+            <a th:href="@{/productores}">Ver Productores</a>
+        </div>
+    </div>
+
+    <div>
+        <h3>Puntos del taller 2:</h3>
+        <ul>
+            <li>1: Enums y clases con Stack/Deque</li>
+            <li>2: ListIterator e Iterator</li>
+            <li>3: Programación funcional con Streams</li>
+            <li>4: Interface Function&lt;T,R&gt;</li>
+            <li>5: Método que recibe Function</li>
+        </ul>
+    </div>
+</body>
+</html>

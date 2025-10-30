@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Productores - Proyecto Música</title>
+</head>
+<body>
+    <h1>Gestión de Productores</h1>
+
+    <div>
+        <a th:href="@{/}">Volver</a>
+    </div>
+
+    <div>
+        <h3>Lista de Productores</h3>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Tipo</th>
+                    <th>Género</th>
+                    <th>Artistas Asociados</th>
+                    <th>N° Artistas</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="productor : ${productores}">
+                    <td th:text="${productor.id}"></td>
+                    <td th:text="${productor.nombre}"></td>
+                    <td th:text="${productor.tipo.displayName}"></td>
+                    <td th:text="${productor.genero.displayName}"></td>
+                    <td>
+                        <div th:each="artista : ${productor.artistas}">
+                            <span th:text="${artista.nombre}"></span>
+                        </div>
+                        <div th:if="${productor.artistas.empty}">
+                            Sin artistas asociados
+                        </div>
+                    </td>
+                    <td th:text="${productor.artistas.size()}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
